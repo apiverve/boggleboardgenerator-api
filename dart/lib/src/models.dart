@@ -56,7 +56,7 @@ class PremiumInfo {
 /// Response data for the Boggle Board Generator API.
 
 class BoggleboardgeneratorData {
-  List<BoggleboardgeneratorDataBoardItem>? board;
+  List<List<String>>? board;
   num? size;
   String? html;
   BoggleboardgeneratorDataImage? image;
@@ -69,31 +69,10 @@ class BoggleboardgeneratorData {
   });
 
   factory BoggleboardgeneratorData.fromJson(Map<String, dynamic> json) => BoggleboardgeneratorData(
-      board: (json['board'] as List?)?.map((e) => BoggleboardgeneratorDataBoardItem.fromJson(e)).toList(),
+      board: json['board'] == null ? null : (json['board'] as List).map((e0) => (e0 as List).map((e1) => e1 as String).toList()).toList(),
       size: json['size'],
       html: json['html'],
       image: json['image'] != null ? BoggleboardgeneratorDataImage.fromJson(json['image']) : null,
-    );
-}
-
-class BoggleboardgeneratorDataBoardItem {
-  String? 0;
-  String? 1;
-  String? 2;
-  String? 3;
-
-  BoggleboardgeneratorDataBoardItem({
-    this.0,
-    this.1,
-    this.2,
-    this.3,
-  });
-
-  factory BoggleboardgeneratorDataBoardItem.fromJson(Map<String, dynamic> json) => BoggleboardgeneratorDataBoardItem(
-      0: json['0'],
-      1: json['1'],
-      2: json['2'],
-      3: json['3'],
     );
 }
 
